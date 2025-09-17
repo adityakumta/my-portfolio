@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './App.css';
 import Drawer from './Components/Drawer';
-import heroImg from './Components/image1.jpg';
+import umaImage from './uma.jpg';
+// Removed local hero image; using a neutral placeholder background only
 
 function App() {
   const typedElRef = useRef(null);
@@ -35,7 +36,7 @@ function App() {
   }, []);
 
   const [activeSection, setActiveSection] = useState('home');
-  const [mapSrc, setMapSrc] = useState('https://www.google.com/maps?q=Kanchipura&output=embed');
+  const [mapSrc, setMapSrc] = useState('https://www.google.com/maps/embed?pb=!1m23!1m12!1m3!1d15454.902474051525!2d74.46144335020504!3d14.442969826396512!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m8!3e6!4m0!4m5!1s0x3bbc26b6cbc0a2a5%3A0x84809ed5857caf5!2sMuroor%2C%20Karnataka%20581362!3m2!1d14.442970299999999!2d74.4717431!5e0!3m2!1sen!2sin!4v1758134346838!5m2!1sen!2sin');
 
   const handleUseMyLocation = () => {
     try {
@@ -164,7 +165,8 @@ function App() {
   return (
     <div style={{ display: 'flex' }}>
       <Drawer
-        name="harsha p"
+        name="Umamaheshwar"
+        avatarUrl={umaImage}
         active={activeSection}
         onNavigate={handleNavigate}
         footerLink="https://github.com/harsha497cs"
@@ -181,7 +183,7 @@ function App() {
             justifyContent: 'center',
             textAlign: 'center',
             overflow: 'hidden',
-            backgroundImage: `url('https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80')`,
+            backgroundImage: `url('IMG-20250917-WA0008.jpg')`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             filter: 'none'
@@ -195,7 +197,7 @@ function App() {
             }}
           />
           <div style={{ position: 'relative', padding: 24 }}>
-            <h1 style={{ fontSize: 56, margin: 0, fontWeight: 800 }}>harsha p</h1>
+            <h1 style={{ fontSize: 56, margin: 0, fontWeight: 800 }}>Umamaheshwar</h1>
             <p style={{ fontSize: 24, marginTop: 12, color: '#e2e8f0' }}>
               I'm a <span style={{ color: '#60a5fa' }} ref={typedElRef} />
             </p>
@@ -224,16 +226,52 @@ function App() {
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, alignItems: 'start', marginTop: 24 }}>
               <div>
-                <h3 style={{ color: '#e2e8f0', fontSize: 24, marginTop: 0 }}>Web Developer & Mobile Developer</h3>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                  <li><strong>Birthday:</strong> 26 dec 2007</li>
-                  <li><strong>Age:</strong> 18</li>
-                  <li><strong>Phone:</strong> +91 9880339147</li>
-                  <li><strong>City:</strong> Bangalore, India</li>
-                </ul>
+                <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                  <a
+                    href="/adityaresume.pdf"
+                    download
+                    style={{
+                      display: 'inline-block',
+                      background: '#0ea5e9',
+                      color: 'white',
+                      textDecoration: 'none',
+                      fontWeight: 700,
+                      padding: '12px 16px',
+                      borderRadius: 10
+                    }}
+                    aria-label="Download Resume PDF"
+                  >
+                    Download Resume
+                  </a>
+                  <a
+                    href="/adityaresume.pdf"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{
+                      display: 'inline-block',
+                      background: 'transparent',
+                      color: '#0ea5e9',
+                      textDecoration: 'none',
+                      fontWeight: 700,
+                      padding: '12px 16px',
+                      border: '2px solid #0ea5e9',
+                      borderRadius: 10
+                    }}
+                    aria-label="View Resume PDF in a new tab"
+                  >
+                    View Resume
+                  </a>
+                </div>
               </div>
               <div style={{ textAlign: 'center' }}>
-                <img src={heroImg} alt="About visual" style={{ maxWidth: '100%', borderRadius: 16, opacity: 0.95 }} />
+                <img
+                  src="/about-illustration.png"
+                  alt="About illustration"
+                  style={{ maxWidth: '100%', borderRadius: 16, opacity: 0.95 }}
+                  onError={(e) => {
+                    try { e.currentTarget.style.display = 'none'; } catch (_) {}
+                  }}
+                />
               </div>
             </div>
           </div>
@@ -242,25 +280,10 @@ function App() {
 
         
 
-        {/* Portfolio Section */}
-        <section id="portfolio" style={{ background: '#0b1220', color: '#e5e7eb', padding: '64px 24px' }}>
-          <div style={{ maxWidth: 1040, margin: '0 auto' }}>
-            <h2 style={{ color: '#e2e8f0', fontSize: 32, margin: 0, fontWeight: 800 }}>Portfolio</h2>
-            <div style={{ height: 4, width: 70, background: '#60a5fa', borderRadius: 999, marginTop: 12 }} />
-            <p style={{ marginTop: 16, color: '#cbd5e1' }}>Here are some of my works as a Freelance Project and Personal Project</p>
+        
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 12 }}>
-              <div>
-                <h4 style={{ color: '#e2e8f0', marginBottom: 8 }}>Freelance Projects & Personal Project</h4>
-                <ul style={{ color: '#94a3b8', paddingLeft: 18, lineHeight: 1.8 }}>
-                  <li><a style={{ color: '#0ea5e9', textDecoration: 'none' }} href="https://www.triyatri.in">www.triyatri.in</a> - Auto Booking website for locals in Ujire</li>
-                  <li><a style={{ color: '#0ea5e9', textDecoration: 'none' }} href="https://github.com/harsha497cs/collegewedsite44">github.com/harsha497cs/collegewedsite44</a> - SDM Polytechnic College website</li>
-                </ul>
-              
-            </div>
-          </div>
-          </div>
-        </section>
+        
+
 
         {/* Skills Section */}
         <section id="skills" style={{ background: '#0b1220', color: '#e5e7eb', padding: '64px 24px' }}>
@@ -313,14 +336,14 @@ function App() {
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 24, marginTop: 24 }}>
               <div style={{ background: '#0f172a', border: '1px solid #1f2937', borderRadius: 16, padding: 24 }}>
-                <p><strong>Location:</strong> kanchipura post, Mathodu Hobil, hosadurga Taluk, Chitradurga-577533
+                <p><strong>Location:</strong> Muroor, Karnataka 581362
                 </p>
-                <p><strong>Email:</strong> harsha497cs@gmail.com</p>
-                <p><strong>Call:</strong> +91 9880339147</p>
+                <p><strong>Email:</strong> adityakumta07@gmail.com</p>
+                <p><strong>Call:</strong>+91 8217205712</p>
                 <p>
                   <strong>WhatsApp:</strong>{' '}
                   <button
-                    onClick={() => window.open('https://wa.me/9880339147', '_blank')}
+                    onClick={() => window.open('https://wa.me/918217205712', '_blank')}
                     style={{
                       background: 'transparent',
                       border: 'none',
@@ -355,7 +378,7 @@ function App() {
                 </div>
                 <div style={{ borderRadius: 16, overflow: 'hidden', border: '1px solid #1f2937' }}>
                   <iframe
-                    title="Kanchipura Map"
+                    title="Selected Location Map"
                     src={mapSrc}
                     width="100%"
                     height="320"

@@ -21,21 +21,54 @@ const About = () => (
       </p>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, alignItems: 'start', marginTop: 24 }}>
         <div>
-          <h3 style={{ color: '#e2e8f0', fontSize: 24, marginTop: 0 }}>Web Developer</h3>
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-            <li><strong>Birthday:</strong> 26 dec 2007</li>
-            <li><strong>Age:</strong> 18</li>
-            <li><strong>Phone:</strong> +91 9880339147</li>
-            <li><strong>City:</strong> ujire, India</li>
-            <li><strong>Freelance:</strong> Available</li>
-          </ul>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <a
+              href="/adityaresume.pdf"
+              download
+              style={{
+                display: 'inline-block',
+                background: '#0ea5e9',
+                color: 'white',
+                textDecoration: 'none',
+                fontWeight: 700,
+                padding: '12px 16px',
+                borderRadius: 10
+              }}
+              aria-label="Download Resume PDF"
+            >
+              Download Resume
+            </a>
+            <a
+              href="/adityaresume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                display: 'inline-block',
+                background: 'transparent',
+                color: '#0ea5e9',
+                textDecoration: 'none',
+                fontWeight: 700,
+                padding: '12px 16px',
+                border: '2px solid #0ea5e9',
+                borderRadius: 10
+              }}
+              aria-label="View Resume PDF in a new tab"
+            >
+              View Resume
+            </a>
+          </div>
         </div>
         <div style={{ textAlign: 'center' }}>
-          <img src={heroImg} alt="About visual" style={{ maxWidth: '100%', borderRadius: 16, opacity: 0.95 }} />
+          <img
+            src="/about-illustration.png"
+            alt="About illustration"
+            style={{ maxWidth: '100%', borderRadius: 16, opacity: 0.95 }}
+            onError={(e) => {
+              try { e.currentTarget.style.display = 'none'; } catch (_) {}
+            }}
+          />
         </div>
       </div>
-    </div>
-  </section>
-);
+
 
 export default About;

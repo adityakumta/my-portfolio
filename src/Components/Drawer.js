@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import avatarImg from './image1.jpg';
+// Removed avatar image per request
 
 const Icon = ({ name, size = 20, color = '#cbd5e1' }) => {
   const common = { width: size, height: size, fill: 'none', stroke: color, strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' };
@@ -81,6 +81,13 @@ const Icon = ({ name, size = 20, color = '#cbd5e1' }) => {
           <circle cx="4" cy="4" r="2" stroke={color} />
         </svg>
       );
+    case 'whatsapp':
+      return (
+        <svg {...common} viewBox="0 0 24 24">
+          <path d="M20 12a8 8 0 1 1-14.7 4.6L3 21l4.6-2.3A8 8 0 1 1 20 12z"/>
+          <path d="M8.5 9.5c.3-1 1.1-1.1 1.5-1.1.3 0 .6 0 .9.1.2.1.3.3.4.5l.3.8c.1.2 0 .5-.2.6l-.4.4c-.1.1-.1.3 0 .4.3.5.8 1.1 1.3 1.5.5.4 1 .7 1.6 1 .1.1.3 0 .4-.1l.5-.5c.2-.2.5-.2.7-.1l.8.3c.2.1.4.2.5.4.1.2.1.5.1.7-.1.5-.5 1.2-1.5 1.5-.4.1-1 .1-1.6-.1-1.1-.4-2.3-1.1-3.3-2.1-1-1-1.8-2.1-2.1-3.2-.2-.7-.2-1.3-.1-1.7z"/>
+        </svg>
+      );
     default:
       return null;
   }
@@ -151,9 +158,9 @@ const SocialButton = ({ icon, href, label }) => {
 };
 
 const Drawer = ({
-  name = 'harsha p',
+  name = 'Umamaheshwar',
   // Accept a string URL; fallback to local image
-  avatarUrl = avatarImg,
+  avatarUrl = '',
   active = 'portfolio',
   onNavigate,
   footerLink = '#'
@@ -217,9 +224,9 @@ const Drawer = ({
 
         {/* Social icons */}
         <div style={{ display: 'flex', gap: 14, marginTop: 4 }}>
-          <SocialButton icon="instagram" href="https://www.instagram.com/harshaa__._26?igsh=ZTl2aTl4eThreWg1/" label="Instagram" />
-          <SocialButton icon="linkedin" href="https://www.linkedin.com/in/harsha-p" label="LinkedIn" />
-          <SocialButton icon="github" href="https://github.com/harsha497c" label="GitHub" />
+          <SocialButton icon="instagram" href="https://www.instagram.com/adtyah.___x3?igsh=ZWE0czk1c3R3ZGht" label="Instagram" />
+          <SocialButton icon="facebook" href="https://www.facebook.com/share/1GVh4iDbjR/" label="Facebook" />
+          <SocialButton icon="whatsapp" href="https://wa.me/918217205712" label="WhatsApp" />
         </div>
       </div>
 
@@ -235,7 +242,7 @@ const Drawer = ({
       {/* Footer */}
       <div style={{ marginTop: 'auto', textAlign: 'center', color: '#94a3b8', fontSize: 14 }}>
         <span>Designed by </span>
-        <a href={footerLink} style={{ color: '#60a5fa', textDecoration: 'none' }}>harsha p </a>
+        <a href={footerLink} style={{ color: '#60a5fa', textDecoration: 'none' }}>Umamaheshwar </a>
       </div>
     </aside>
   );
